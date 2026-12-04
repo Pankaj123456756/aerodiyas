@@ -581,6 +581,138 @@ export function ServicesPage() {
   );
 }
 
+export function ClientResourcesPage() {
+  return (
+    <main>
+      <CorporateHero eyebrow="Client Resources">
+        Product <strong>Documentation</strong>
+      </CorporateHero>
+      <section className="corporate-content section-shell">
+        <SectionLabel label="Downloads and References" />
+        <div className="corporate-grid">
+          <h2>
+            Brochures and
+            <br />
+            <em>datasheets.</em>
+          </h2>
+          <div>
+            <p>
+              Access the technical datasheets and product references supplied by AeroDiyas.
+              Each document applies only to the product and model shown on its page.
+            </p>
+            <a className="text-link" href="contact-us.html">
+              Request product support <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div className="resource-grid">
+          {productOrder.map((id) => (
+            <article className="resource-card" key={id}>
+              <span>Technical Datasheet</span>
+              <h2>{products[id].catalogueLabel}</h2>
+              <p>{productSummaries[id]}</p>
+              <div className="resource-actions">
+                <a href={products[id].page}>View product <b>→</b></a>
+                <a href={products[id].sourcePdf} download>Download PDF <b>↗</b></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function LanguagePage() {
+  return (
+    <main>
+      <CorporateHero eyebrow="Website Language">
+        Choose <strong>Your Language</strong>
+      </CorporateHero>
+      <section className="corporate-content section-shell language-page">
+        <SectionLabel label="Language Preference" />
+        <div className="corporate-grid">
+          <h2>
+            Available
+            <br />
+            <em>languages.</em>
+          </h2>
+          <p>
+            Select the language you prefer for browsing AeroDiyas product and company information.
+          </p>
+        </div>
+        <div className="language-grid">
+          <a className="language-card" href="index.html?lang=en">
+            <span>English</span>
+            <strong>Continue in English <b>→</b></strong>
+          </a>
+          <a className="language-card" href="index.html?lang=hi">
+            <span>हिन्दी</span>
+            <strong>Hindi <b>→</b></strong>
+          </a>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function LoginPage() {
+  return (
+    <main>
+      <CorporateHero eyebrow="Client Access">
+        AeroDiyas <strong>Login</strong>
+      </CorporateHero>
+      <section className="corporate-content section-shell login-page">
+        <SectionLabel label="Secure Client Portal" />
+        <div className="login-layout">
+          <div className="login-copy">
+            <h2>
+              Welcome
+              <br />
+              <em>back.</em>
+            </h2>
+            <p>Sign in or create an account to access AeroDiyas client resources and project information.</p>
+          </div>
+          <div className="auth-cards">
+            <form className="login-form" onSubmit={(event) => event.preventDefault()}>
+              <span className="auth-card-label">Existing client</span>
+              <h3>Sign in</h3>
+              <label>
+                Email address
+                <input type="email" name="email" placeholder="name@company.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" placeholder="Enter your password" required />
+              </label>
+              <button className="button button-primary" type="submit">Login <span>→</span></button>
+              <a className="text-link" href="contact-us.html">Need access? <span>↗</span></a>
+            </form>
+            <form className="login-form signup-form" onSubmit={(event) => event.preventDefault()}>
+              <span className="auth-card-label">New client</span>
+              <h3>Create account</h3>
+              <label>
+                Full name
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label>
+                Email address
+                <input type="email" name="email" placeholder="name@company.com" required />
+              </label>
+              <label>
+                Password
+                <input type="password" name="password" placeholder="Create a password" minLength={8} required />
+              </label>
+              <button className="button button-primary" type="submit">Sign up <span>→</span></button>
+              <a className="text-link" href="contact-us.html">Have a question? <span>↗</span></a>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export function CertificationsPage() {
   return (
     <main>

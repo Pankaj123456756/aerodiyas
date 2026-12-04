@@ -68,22 +68,35 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
     <header className="site-header">
       <div className="utility-bar">
         <span className="utility-company">AeroDiyas Private Limited</span>
-        <div className="utility-contact">
-          <a href="mailto:info@aerodiyas.com">Email: info@aerodiyas.com</a>
-          <a href="tel:+917790000123">Call: +91-7790000123</a>
+        <div className="utility-right">
+          <div className="utility-contact">
+            <a href="mailto:info@aerodiyas.com">Email: info@aerodiyas.com</a>
+            <a href="tel:+917790000123">Call: +91-7790000123</a>
+          </div>
+          <div className="utility-actions" aria-label="Utility navigation">
+            <label className="language-select">
+              <span className="visually-hidden">Language</span>
+              <select
+                aria-label="Select language"
+                defaultValue="en"
+                onChange={(event) => {
+                  window.location.assign(event.target.value === 'hi' ? 'language.html?lang=hi' : 'language.html');
+                }}
+              >
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </label>
+            <a href="client-resources.html">Client Resources</a>
+            <a href="services.html">Support</a>
+            <a className="utility-login" href="login.html">Login</a>
+          </div>
         </div>
       </div>
 
       <div className="header-main">
         <a className="brand" href="index.html" aria-label="AeroDiyas home">
-          <span className="brand-mark" aria-hidden="true">
-            <span className="pin pin-a" />
-            <span className="pin pin-b" />
-            <span className="pin pin-c" />
-          </span>
-          <span className="brand-name">
-            Aero<span>Diyas</span>
-          </span>
+          <img className="brand-logo" src="/images/aerodiyas-logo.svg" alt="AeroDiyas" />
         </a>
 
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">

@@ -5,8 +5,11 @@ import { isProductId, products } from './data/products';
 import {
   AboutPage,
   CertificationsPage,
+  ClientResourcesPage,
   ContactPage,
   HomePage,
+  LanguagePage,
+  LoginPage,
   NotFoundPage,
   ProductsPage,
   ServicesPage,
@@ -31,6 +34,9 @@ export function App() {
   if (page === 'home') pageContent = <HomePage />;
   else if (page === 'about') pageContent = <AboutPage />;
   else if (page === 'products') pageContent = <ProductsPage />;
+  else if (page === 'resources') pageContent = <ClientResourcesPage />;
+  else if (page === 'language') pageContent = <LanguagePage />;
+  else if (page === 'login') pageContent = <LoginPage />;
   else if (page === 'solutions') pageContent = <SolutionsPage />;
   else if (page === 'services') pageContent = <ServicesPage />;
   else if (page === 'certifications') pageContent = <CertificationsPage />;

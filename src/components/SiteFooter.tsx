@@ -8,14 +8,7 @@ export function SiteFooter() {
       <div className="footer-grid">
         <div className="footer-column footer-company">
           <a className="brand brand-footer" href="index.html" aria-label="AeroDiyas home">
-            <span className="brand-mark" aria-hidden="true">
-              <span className="pin pin-a" />
-              <span className="pin pin-b" />
-              <span className="pin pin-c" />
-            </span>
-            <span className="brand-name">
-              Aero<span>Diyas</span>
-            </span>
+            <img className="brand-logo" src="/images/aerodiyas-logo.svg" alt="AeroDiyas" />
           </a>
           <p className="footer-tagline">
             Product information for selected elevated LED lights documented in AeroDiyas brochures.

@@ -16,7 +16,10 @@ export default defineConfig({
         services: resolve(__dirname, 'services.html'),
         certifications: resolve(__dirname, 'certifications.html'),
         contact: resolve(__dirname, 'contact-us.html'),
-        products: resolve(__dirname, 'products.html')
+        products: resolve(__dirname, 'products.html'),
+        resources: resolve(__dirname, 'client-resources.html'),
+        language: resolve(__dirname, 'language.html'),
+        login: resolve(__dirname, 'login.html')
       }
     }
   }
