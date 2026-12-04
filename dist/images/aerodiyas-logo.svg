@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 92" role="img" aria-label="AeroDiyas">
+  <g transform="translate(5 7)">
+    <path d="M43 3A37 37 0 0 1 74 18L58 31A20 20 0 0 0 43 22Z" fill="#ef3437"/>
+    <path d="M74 18A37 37 0 0 1 79 51L58 47A20 20 0 0 0 67 31Z" fill="#f7c928"/>
+    <path d="M79 51A37 37 0 0 1 51 79L43 59A20 20 0 0 0 60 48Z" fill="#18a86b"/>
+    <path d="M51 79A37 37 0 0 1 17 62L35 50A20 20 0 0 0 43 59Z" fill="#55b7d8"/>
+    <path d="M17 62A37 37 0 0 1 7 31L28 35A20 20 0 0 0 35 50Z" fill="#ed2027"/>
+    <path d="M7 31A37 37 0 0 1 43 3V22A20 20 0 0 0 28 35Z" fill="#43a6db"/>
+    <circle cx="43" cy="41" r="22" fill="#fff"/>
+    <path d="M43 19c12 0 22 10 22 22H43Z" fill="#f7c928"/>
+    <path d="M43 19v22H21c0-12 10-22 22-22Z" fill="#ef3437"/>
+    <path d="M21 41h22v22c-12 0-22-10-22-22Z" fill="#16a76a"/>
+    <path d="M43 41h22c0 12-10 22-22 22Z" fill="#55b7d8"/>
+  </g>
+  <text x="92" y="58" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="#ed2027">AeroDiyas</text>
+</svg>

@@ -96,7 +96,7 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
 
       <div className="header-main">
         <a className="brand" href="index.html" aria-label="AeroDiyas home">
-          <img className="brand-logo" src="/images/aerodiyas-logo.svg" alt="AeroDiyas" />
+          <img className="brand-logo" src="/images/aerodiyas-logo.png" alt="AeroDiyas" />
         </a>
 
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">

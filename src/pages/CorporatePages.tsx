@@ -233,120 +233,21 @@ export function AboutPage() {
         About <strong>AeroDiyas</strong>
       </CorporateHero>
       <section className="corporate-content section-shell about-overview">
-        <SectionLabel label="Who We Are" />
+        <SectionLabel label="Company Information from the Brochure" />
         <div className="corporate-grid">
           <h2>
-            Airfield lighting
+            Smart Technology
             <br />
-            <em>with purpose.</em>
+            <em>for Safer Landing</em>
           </h2>
           <div>
             <p>
-              This website presents selected elevated-light products documented in AeroDiyas
-              brochures. Each product has its own application, configuration and technical details.
-            </p>
-            <p>
-              The brochures cover specific elevated fixtures; they are not a complete catalogue and
-              do not describe AeroDiyas's full manufacturing capabilities.
+              AeroDiyas Private Limited is identified in the product brochure. The brochure also
+              displays the #startupindia tag with reference DIPP177994 and marks the products
+              “Made in India.”
             </p>
           </div>
         </div>
-      </section>
-      <section className="corporate-content section-shell about-products">
-        <SectionLabel label="Selected Elevated Lights" />
-        <AboutSectionHeading
-          title={
-            <>
-              Lighting for airfield
-              <br />
-              <em>applications.</em>
-            </>
-          }
-          description="Runway, taxiway and approach fixtures are presented on separate product pages with their own brochure-based technical details."
-        />
-        <div className="solution-grid">
-          {productOrder.map((id) => (
-            <article key={id}>
-              <h2>{products[id].catalogueLabel}</h2>
-              <p>{productSummaries[id]}</p>
-              <a className="text-link" href={products[id].page}>
-                Explore product <span>→</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="about-support">
-        <div className="section-shell">
-          <SectionLabel label="How We Support" light />
-          <AboutSectionHeading
-            title={
-              <>
-                Practical product
-                <br />
-                <em>support.</em>
-              </>
-            }
-            description="Get in touch with AeroDiyas for help reviewing product information and identifying the right documentation for your requirements."
-          />
-          <div className="home-service-grid">
-            <SupportCard
-              title="Product Selection"
-              description="Discuss lighting type, fixture colour and application using the relevant product information."
-            />
-            <SupportCard
-              title="Technical Documentation"
-              description="Review product specifications, diagrams and ordering information in the supplied datasheets."
-            />
-            <SupportCard
-              title="Product Enquiries"
-              description="Contact our team with questions about AeroDiyas products and their documented configurations."
-            />
-          </div>
-        </div>
-      </section>
-      <section className="corporate-content section-shell about-documentation">
-        <SectionLabel label="Technical Information" />
-        <AboutSectionHeading
-          title={
-            <>
-              Details from the
-              <br />
-              <em>source.</em>
-            </>
-          }
-          description="Product pages use information and diagrams from their corresponding technical datasheets. Standards and specifications are product-specific; consult the applicable datasheet before selection or installation."
-        />
-        <div className="about-document-grid">
-          <DocumentCard
-            title="Technical Specifications"
-            description="Review electrical, mechanical and environmental information provided for the product."
-          />
-          <DocumentCard
-            title="Diagrams & Dimensions"
-            description="Find original photometric and installation references, component drawings and dimensions where available."
-          />
-          <DocumentCard
-            title="Ordering Information"
-            description="Check the product-specific ordering codes and configuration details in the original documentation."
-          />
-        </div>
-        <a className="text-link" href="products.html">
-          Browse product catalogue <span>→</span>
-        </a>
-      </section>
-      <section className="home-contact about-contact">
-        <div>
-          <p>Connect with AeroDiyas</p>
-          <h2>
-            Discuss your
-            <br />
-            <em>requirements.</em>
-          </h2>
-        </div>
-        <a className="button button-primary" href="contact-us.html">
-          Contact us <span>→</span>
-        </a>
       </section>
     </main>
   );
@@ -428,153 +329,32 @@ export function SolutionsPage() {
 }
 
 export function ServicesPage() {
-  const supportAreas = [
-    {
-      href: 'products.html',
-      title: 'Product Selection',
-      description:
-        'Review runway, taxiway and approach lighting options against the application you are considering.',
-      action: 'Explore products →'
-    },
-    {
-      href: 'products.html',
-      title: 'Technical Documentation',
-      description:
-        'Find product specifications, original diagrams and ordering information in the available datasheets.',
-      action: 'Browse product pages →'
-    },
-    {
-      href: 'contact-us.html',
-      title: 'Product Enquiries',
-      description:
-        'Contact AeroDiyas with questions about listed products, their documented configurations or technical details.',
-      action: 'Get in touch →'
-    }
-  ];
-
   return (
     <main className="services-page">
-      <CorporateHero eyebrow="Services and Technical Support">
-        Support for <strong>Airfield Lighting</strong>
+      <CorporateHero eyebrow="Product Documentation">
+        Technical <strong>Information</strong>
       </CorporateHero>
 
-      <section className="corporate-content section-shell service-overview">
-        <SectionLabel label="Service Overview" />
+      <section className="corporate-content section-shell service-documentation">
+        <SectionLabel label="Information from All Three Brochures" />
         <div className="corporate-grid">
           <h2>
-            Practical help for
+            Technical details
             <br />
-            <em>product decisions.</em>
+            <em>from the source.</em>
           </h2>
           <div>
             <p>
-              AeroDiyas provides product-focused assistance for its elevated LED runway, taxiway
-              and approach-lighting range.
+              The three supplied brochures cover the bidirectional runway-edge, omnidirectional
+              taxiway-edge and unidirectional runway lights. Their technical information includes
+              product specifications, installation references, photometric performance, component
+              and dimension drawings, and ordering codes. Details vary by product; refer to its
+              brochure.
             </p>
-            <p>
-              Share your application or product questions with our team. We can help you review
-              the published product information, specifications, diagrams and ordering details.
-            </p>
-            <a className="text-link" href="contact-us.html">
-              Discuss your requirements <span>→</span>
+            <a className="text-link" href="client-resources.html">
+              View product resources <span>→</span>
             </a>
           </div>
-        </div>
-      </section>
-
-      <section className="home-services services-offerings">
-        <div className="section-shell">
-          <SectionLabel label="How We Help" light />
-          <div className="home-section-heading">
-            <h2>
-              Product support
-              <br />
-              <em>and information.</em>
-            </h2>
-            <p>
-              Support is centred on AeroDiyas products and the technical information available
-              for each product.
-            </p>
-          </div>
-          <div className="home-service-grid">
-            {supportAreas.map((area) => (
-              <a href={area.href} key={area.title}>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-                <b>{area.action}</b>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="corporate-content section-shell service-process">
-        <SectionLabel label="Getting Started" />
-        <AboutSectionHeading
-          title={
-            <>
-              Start with your
-              <br />
-              <em>application.</em>
-            </>
-          }
-          description="A few product details can help make an enquiry more specific. Refer to the product page or datasheet where possible."
-        />
-        <div className="about-document-grid">
-          <DocumentCard
-            title="Identify the Application"
-            description="Let us know whether your enquiry relates to runway, taxiway or approach lighting."
-          />
-          <DocumentCard
-            title="Share Product Details"
-            description="Include a product name, model or ordering-code question if you have one."
-          />
-          <DocumentCard
-            title="Contact AeroDiyas"
-            description="Use the contact page or email our team with your product or documentation question."
-          />
-        </div>
-      </section>
-
-      <section className="corporate-content section-shell service-range">
-        <SectionLabel label="Listed Products" />
-        <AboutSectionHeading
-          title={
-            <>
-              Explore listed
-              <br />
-              <em>product pages.</em>
-            </>
-          }
-          description="Each page covers a selected elevated light and links to its original technical datasheet."
-        />
-        <div className="homepage-solution-grid">
-          {productOrder.map((id) => (
-            <a href={products[id].page} key={id}>
-              <h3>{products[id].heroTitle.firstLine}</h3>
-              <p>{productSummaries[id]}</p>
-              <b>View product →</b>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-contact services-contact">
-        <div>
-          <p>Product enquiries</p>
-          <h2>
-            Talk to
-            <br />
-            <em>AeroDiyas.</em>
-          </h2>
-        </div>
-        <div>
-          <a className="button button-primary" href="contact-us.html">
-            Contact us <span>→</span>
-          </a>
-          <a className="text-link" href="mailto:info@aerodiyas.com">
-            Email our team <span>↗</span>
-          </a>
         </div>
       </section>
     </main>

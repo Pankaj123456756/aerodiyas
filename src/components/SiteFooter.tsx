@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="footer-grid">
         <div className="footer-column footer-company">
           <a className="brand brand-footer" href="index.html" aria-label="AeroDiyas home">
-            <img className="brand-logo" src="/images/aerodiyas-logo.svg" alt="AeroDiyas" />
+            <img className="brand-logo" src="/images/aerodiyas-logo.png" alt="AeroDiyas" />
           </a>
           <p className="footer-tagline">
             Product information for selected elevated LED lights documented in AeroDiyas brochures.
@@ -57,9 +57,9 @@ export function SiteFooter() {
             <strong>AeroDiyas Private Limited</strong>
           </p>
           <address>
-            Opposite 66 KV Substation, Airport Road,
+            Opposite 66 KV Substation,
             <br />
-            Rajasansi, Amritsar – 143101
+            Airport Road, Rajasansi, Amritsar-143101
           </address>
           <a href="mailto:info@aerodiyas.com">info@aerodiyas.com</a>
           <a href="mailto:aerodiyas@gmail.com">aerodiyas@gmail.com</a>
