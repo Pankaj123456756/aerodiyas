@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="title">
+  <title id="title">DGCA and AAI reference mark</title>
+  <circle cx="110" cy="110" r="104" fill="#fff" stroke="#173f70" stroke-width="8"/>
+  <circle cx="110" cy="110" r="82" fill="none" stroke="#b48a2c" stroke-width="3"/>
+  <circle cx="110" cy="110" r="18" fill="#173f70"/>
+  <path d="M110 92c-34-18-61-2-68 22 25-5 46 3 68 20 22-17 43-25 68-20-7-24-34-40-68-22Z" fill="#173f70"/>
+  <path d="M42 114c23 6 45 19 68 40 23-21 45-34 68-40" fill="none" stroke="#b48a2c" stroke-width="5"/>
+  <text x="110" y="54" text-anchor="middle" fill="#173f70" font-family="Arial,sans-serif" font-size="20" font-weight="700">DGCA / AAI</text>
+  <text x="110" y="178" text-anchor="middle" fill="#173f70" font-family="Arial,sans-serif" font-size="12" font-weight="700">INDIA</text>
+</svg>

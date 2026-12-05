@@ -2,6 +2,13 @@ import type { ReactNode } from 'react';
 import { products } from '../data/products';
 import type { ProductData } from '../types';
 
+const standardReferenceLogos: Record<string, string> = {
+  ICAO: '/images/icao-logo.svg',
+  FAA: '/images/faa-logo.svg',
+  'DGCA / AAI': '/images/dgca-aai-logo.svg',
+  IEC: '/images/iec-logo.svg'
+};
+
 interface ProductPageProps {
   product: ProductData;
 }
@@ -121,7 +128,15 @@ export function ProductPage({ product }: ProductPageProps) {
         <div className="standards-grid">
           {product.standards.map((standard) => (
             <div key={`${standard.name}-${standard.detail}`}>
-              <span>{standard.name}</span>
+              {standardReferenceLogos[standard.name] ? (
+                <img
+                  className="standard-reference-logo"
+                  src={standardReferenceLogos[standard.name]}
+                  alt={standard.name}
+                />
+              ) : (
+                <span>{standard.name}</span>
+              )}
               <small>{standard.detail}</small>
             </div>
           ))}

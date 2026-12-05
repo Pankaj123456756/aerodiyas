@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { products, productCategoryName, productOrder } from '../data/products';
+import { useEffect, useState } from 'react';
+import { products, productOrder } from '../data/products';
 import { SiteSearch } from './SiteSearch';
 
 const productLinks = productOrder.map((id) => ({
@@ -20,10 +20,9 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ currentPage }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
+  const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const isProductPage = productLinks.some((link) => link.href === currentPage);
+  const isProductPage = productOrder.some((id) => products[id].page === currentPage);
 
   useEffect(() => {
     const updateHeader = () => {
@@ -36,43 +35,27 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
   }, []);
 
   useEffect(() => {
-    const closeOnOutsideClick = (event: MouseEvent) => {
-      const target = event.target;
-      if (target instanceof Node && !dropdownRef.current?.contains(target)) {
-        setProductsOpen(false);
-      }
-    };
-
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setProductsOpen(false);
         setMenuOpen(false);
+        setProductsMenuOpen(false);
         setSearchOpen(false);
       }
     };
 
-    document.addEventListener('click', closeOnOutsideClick);
     document.addEventListener('keydown', closeOnEscape);
-    return () => {
-      document.removeEventListener('click', closeOnOutsideClick);
-      document.removeEventListener('keydown', closeOnEscape);
-    };
+    return () => document.removeEventListener('keydown', closeOnEscape);
   }, []);
 
   const closeMenu = () => {
     setMenuOpen(false);
-    setProductsOpen(false);
+    setProductsMenuOpen(false);
   };
 
   return (
     <header className="site-header">
       <div className="utility-bar">
-        <span className="utility-company">AeroDiyas Private Limited</span>
         <div className="utility-right">
-          <div className="utility-contact">
-            <a href="mailto:info@aerodiyas.com">Email: info@aerodiyas.com</a>
-            <a href="tel:+917790000123">Call: +91-7790000123</a>
-          </div>
           <div className="utility-actions" aria-label="Utility navigation">
             <label className="language-select">
               <span className="visually-hidden">Language</span>
@@ -96,7 +79,7 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
 
       <div className="header-main">
         <a className="brand" href="index.html" aria-label="AeroDiyas home">
-          <img className="brand-logo" src="/images/aerodiyas-logo.png" alt="AeroDiyas" />
+          <img className="brand-logo" src="/images/aerodiyas-red-logo-branding.png" alt="AeroDiyas Private Limited" />
         </a>
 
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
@@ -112,44 +95,40 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
             </a>
           ))}
 
-          <div className={`nav-dropdown${productsOpen ? ' open' : ''}`} ref={dropdownRef}>
+          <div className={`nav-dropdown${productsMenuOpen ? ' open' : ''}`}>
             <a
               className={`nav-link nav-products-link nav-dropdown-link${isProductPage || currentPage === 'products.html' ? ' active' : ''}`}
               href="products.html"
               aria-current={currentPage === 'products.html' ? 'page' : undefined}
-              onClick={closeMenu}
+              aria-expanded={productsMenuOpen}
+              aria-controls="products-menu"
+              onClick={(event) => {
+                if (window.matchMedia('(max-width: 980px)').matches) {
+                  event.preventDefault();
+                  setProductsMenuOpen((open) => !open);
+                  return;
+                }
+                closeMenu();
+              }}
             >
               Products
             </a>
-            <button
-              className={`nav-dropdown-toggle${isProductPage || currentPage === 'products.html' ? ' active' : ''}`}
-              type="button"
-              aria-label={productsOpen ? 'Close product category menu' : 'Open product category menu'}
-              aria-controls="products-menu"
-              aria-expanded={productsOpen}
-              onClick={() => setProductsOpen((open) => !open)}
-            >
-              <span aria-hidden="true">⌄</span>
-            </button>
             <div className="nav-dropdown-menu" id="products-menu">
-              <div className="nav-dropdown-category">
-                <p>{productCategoryName}</p>
-                {productLinks.map((link) => (
-                  <a
-                    className={currentPage === link.href ? 'active' : undefined}
-                    href={link.href}
-                    aria-current={currentPage === link.href ? 'page' : undefined}
-                    key={link.href}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
+              {productLinks.map((link) => (
+                <a
+                  className={currentPage === link.href ? 'active' : undefined}
+                  href={link.href}
+                  aria-current={currentPage === link.href ? 'page' : undefined}
+                  key={link.href}
+                  onClick={closeMenu}
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
           </div>
 
-          {navigationLinks.slice(2).map((link) => (
+          {navigationLinks.slice(2, 3).map((link) => (
             <a
               className={`nav-link${currentPage === link.href ? ' active' : ''}`}
               href={link.href}
@@ -160,6 +139,14 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
               {link.label}
             </a>
           ))}
+          <a
+            className="header-cta"
+            href="contact-us.html"
+            aria-current={currentPage === 'contact-us.html' ? 'page' : undefined}
+            onClick={closeMenu}
+          >
+            Contact Us
+          </a>
         </nav>
 
         <SiteSearch
@@ -168,7 +155,6 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
           onToggle={() => {
             setSearchOpen((open) => !open);
             setMenuOpen(false);
-            setProductsOpen(false);
           }}
         />
 
@@ -179,7 +165,7 @@ export function SiteHeader({ currentPage }: SiteHeaderProps) {
           aria-expanded={menuOpen}
           onClick={() => {
             setMenuOpen((open) => !open);
-            setProductsOpen(false);
+            setProductsMenuOpen(false);
             setSearchOpen(false);
           }}
         >

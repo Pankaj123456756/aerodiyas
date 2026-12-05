@@ -1,6 +1,13 @@
-import type { ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { products, productCategoryName, productOrder } from '../data/products';
 import type { ProductId } from '../types';
+
+const standardReferenceLogos: Record<string, string> = {
+  ICAO: '/images/icao-logo.svg',
+  FAA: '/images/faa-logo.svg',
+  'DGCA / AAI': '/images/dgca-aai-logo.svg',
+  IEC: '/images/iec-logo.svg'
+};
 
 const productSummaries: Record<ProductId, string> = {
   taxiway: 'Omnidirectional elevated light for taxiway-edge guidance.',
@@ -52,32 +59,6 @@ export function HomePage() {
             AeroDiyas's full manufacturing capabilities.
           </p>
         </aside>
-      </section>
-
-      <section className="home-intro section-shell">
-        <div className="section-label">
-          <p>About AeroDiyas</p>
-        </div>
-        <div className="home-intro-grid">
-          <h2>
-            Focused lighting
-            <br />
-            <em>for airfields.</em>
-          </h2>
-          <div>
-            <p>
-              This website presents selected elevated-light products documented in AeroDiyas
-              brochures. Each product has its own application, configuration and technical details.
-            </p>
-            <p>
-              The brochures cover specific elevated fixtures; they are not a complete catalogue and
-              do not describe AeroDiyas's full manufacturing capabilities.
-            </p>
-            <a className="text-link" href="about-us.html">
-              Learn about AeroDiyas <span>→</span>
-            </a>
-          </div>
-        </div>
       </section>
 
       <section className="home-products section-shell">
@@ -187,26 +168,28 @@ export function HomePage() {
           </p>
           <div className="home-standard-list">
             <div>
-              <strong>ICAO</strong>
+              <img src={standardReferenceLogos.ICAO} alt="ICAO" />
               <span>Annex 14, Volume I</span>
             </div>
             <div>
-              <strong>FAA</strong>
+              <img src={standardReferenceLogos.FAA} alt="FAA" />
               <span>AC 150/5345-46E</span>
             </div>
             <div>
-              <strong>DGCA / AAI</strong>
+              <img src={standardReferenceLogos['DGCA / AAI']} alt="DGCA and AAI" />
               <span>Product-specific references</span>
             </div>
             <div>
-              <strong>IEC</strong>
+              <img src={standardReferenceLogos.IEC} alt="IEC" />
               <span>TS 61827</span>
             </div>
           </div>
         </div>
-        <a className="button button-primary" href="certifications.html">
-          View all references <span>→</span>
-        </a>
+        <div className="home-standards-aside">
+          <a className="button button-primary" href="certifications.html">
+            View all references <span>→</span>
+          </a>
+        </div>
       </section>
 
       <section className="home-contact">
@@ -506,13 +489,160 @@ export function CertificationsPage() {
           claims for every product. Consult the applicable datasheet for product-specific details.
         </p>
         <div className="solution-grid">
-          <InfoCard number="ICAO" title="Annex 14, Volume I" />
-          <InfoCard number="FAA" title="AC 150/5345-46E" />
-          <InfoCard number="DGCA / AAI" title="Product-specific references" />
-          <InfoCard number="IEC" title="TS 61827" />
+          <InfoCard image={standardReferenceLogos.ICAO} imageAlt="ICAO" title="Annex 14, Volume I" />
+          <InfoCard image={standardReferenceLogos.FAA} imageAlt="FAA" title="AC 150/5345-46E" />
+          <InfoCard
+            image={standardReferenceLogos['DGCA / AAI']}
+            imageAlt="DGCA and AAI"
+            title="Product-specific references"
+          />
+          <InfoCard image={standardReferenceLogos.IEC} imageAlt="IEC" title="TS 61827" />
         </div>
       </section>
     </main>
+  );
+}
+
+function ContactMethodIcon({ type }: { type: 'email' | 'phone' | 'location' }) {
+  const paths = {
+    email: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+    phone: <path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 5c0-1.1.9-2 2-2Z" />,
+    location: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>
+  };
+
+  return (
+    <span className="contact-method-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        {paths[type]}
+      </svg>
+    </span>
+  );
+}
+
+function ProductEnquiryForm() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+  } | null>(null);
+
+  async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const getValue = (name: string) => {
+      const value = formData.get(name);
+      return typeof value === 'string' ? value : '';
+    };
+
+    try {
+      const response = await fetch('/api/product-enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: getValue('name'),
+          company: getValue('company'),
+          email: getValue('email'),
+          phone: getValue('phone'),
+          product: getValue('product'),
+          model: getValue('model'),
+          message: getValue('message'),
+          website: getValue('website')
+        })
+      });
+
+      let payload: unknown;
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error('The server returned an invalid response. Please try again.');
+      }
+
+      if (typeof payload !== 'object' || payload === null) {
+        throw new Error('The server returned an invalid response. Please try again.');
+      }
+
+      const error = 'error' in payload && typeof payload.error === 'string' ? payload.error : undefined;
+      const message = 'message' in payload && typeof payload.message === 'string' ? payload.message : undefined;
+
+      if (!response.ok) {
+        throw new Error(error ?? 'We could not submit your enquiry. Please try again.');
+      }
+      if (!message) {
+        throw new Error('The server returned an invalid response. Please try again.');
+      }
+
+      setSubmissionStatus({ type: 'success', message });
+      form.reset();
+    } catch (error) {
+      setSubmissionStatus({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'We could not submit your enquiry. Please try again.'
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  return (
+    <form className="product-enquiry-form" onSubmit={submitEnquiry}>
+      <div className="product-enquiry-fields">
+        <label>
+          Full name <span aria-hidden="true">*</span>
+          <input type="text" name="name" autoComplete="name" maxLength={100} required />
+        </label>
+        <label>
+          Company <span className="optional-label">(optional)</span>
+          <input type="text" name="company" autoComplete="organization" maxLength={120} />
+        </label>
+        <label>
+          Email address <span aria-hidden="true">*</span>
+          <input type="email" name="email" autoComplete="email" maxLength={254} required />
+        </label>
+        <label>
+          Phone number <span className="optional-label">(optional)</span>
+          <input type="tel" name="phone" autoComplete="tel" maxLength={32} />
+        </label>
+        <label>
+          Product <span aria-hidden="true">*</span>
+          <select name="product" defaultValue="" required>
+            <option value="" disabled>Select a product</option>
+            {productOrder.map((id) => (
+              <option value={id} key={id}>{products[id].catalogueLabel}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Model <span className="optional-label">(optional)</span>
+          <input type="text" name="model" maxLength={100} />
+        </label>
+        <label className="product-enquiry-message">
+          How can we help? <span aria-hidden="true">*</span>
+          <textarea name="message" rows={5} minLength={10} maxLength={3000} required />
+        </label>
+      </div>
+      <label className="product-enquiry-honeypot" aria-hidden="true">
+        Website
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+      </label>
+      {submissionStatus && (
+        <p
+          className={`product-enquiry-status ${submissionStatus.type}`}
+          role={submissionStatus.type === 'error' ? 'alert' : 'status'}
+        >
+          {submissionStatus.message}
+        </p>
+      )}
+      <div className="product-enquiry-submit">
+        <p>Your enquiry will be sent securely to the AeroDiyas team.</p>
+        <button className="button button-primary" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Sending enquiry…' : 'Submit enquiry'} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </form>
   );
 }
 
@@ -560,32 +690,42 @@ export function ContactPage() {
           description="Choose the contact method that works best for your product or technical enquiry."
         />
         <div className="contact-channel-grid">
-          <a className="contact-channel" href="mailto:info@aerodiyas.com">
-            <span>Email</span>
-            <h3>General Enquiries</h3>
-            <strong>info@aerodiyas.com</strong>
-            <small>Send an email →</small>
-          </a>
-          <a className="contact-channel" href="mailto:aerodiyas@gmail.com">
-            <span>Email</span>
-            <h3>Contact AeroDiyas</h3>
-            <strong>aerodiyas@gmail.com</strong>
-            <small>Send an email →</small>
-          </a>
-          <a className="contact-channel" href="tel:+917790000123">
-            <span>Phone</span>
-            <h3>Call Us</h3>
-            <strong>+91-7790000123</strong>
-            <small>Call AeroDiyas →</small>
-          </a>
           <article className="contact-channel">
-            <span>Office</span>
+            <ContactMethodIcon type="email" />
+            <span className="contact-method-label">Email</span>
+            <h3>General Enquiries</h3>
+            <div className="contact-method-links">
+              <a href="mailto:info@aerodiyas.com">info@aerodiyas.com</a>
+              <a href="mailto:aerodiyas@gmail.com">aerodiyas@gmail.com</a>
+            </div>
+            <small>Send us an email</small>
+          </article>
+          <article className="contact-channel">
+            <ContactMethodIcon type="phone" />
+            <span className="contact-method-label">Phone</span>
+            <h3>Call Us</h3>
+            <a className="contact-method-primary" href="tel:+917790000123">+91-7790000123</a>
+            <a className="contact-method-action" href="tel:+917790000123">
+              Call AeroDiyas <span aria-hidden="true">→</span>
+            </a>
+          </article>
+          <article className="contact-channel">
+            <ContactMethodIcon type="location" />
+            <span className="contact-method-label">Office</span>
             <h3>AeroDiyas Private Limited</h3>
             <address>
               Opposite 66 KV Substation, Airport Road,
               <br />
               Rajasansi, Amritsar – 143101
             </address>
+            <a
+              className="contact-method-action"
+              href="https://www.google.com/maps/search/?api=1&query=Opposite+66+KV+Substation,+Airport+Road,+Rajasansi,+Amritsar-143101"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on Google Maps <span aria-hidden="true">↗</span>
+            </a>
           </article>
         </div>
       </section>
@@ -600,16 +740,15 @@ export function ContactPage() {
               <em>product details.</em>
             </>
           }
-          description="Explore the product pages and original datasheets before contacting us about a specific fixture or application."
+          description="Send your product question to the AeroDiyas team. If available, include the model or datasheet details."
         />
-        <div className="homepage-solution-grid">
-          {productOrder.map((id) => (
-            <a href={products[id].page} key={id}>
-              <h3>{products[id].heroTitle.firstLine}</h3>
-              <p>{productSummaries[id]}</p>
-              <b>View product →</b>
-            </a>
-          ))}
+        <div className="product-enquiry-card">
+          <div className="product-enquiry-card-heading">
+            <span>Product support</span>
+            <h3>Tell us what you need</h3>
+            <p>Share your contact details and the product you’re asking about. Fields marked with * are required.</p>
+          </div>
+          <ProductEnquiryForm />
         </div>
       </section>
 
@@ -728,15 +867,20 @@ function DocumentCard({
 function InfoCard({
   number,
   title,
-  description
+  description,
+  image,
+  imageAlt
 }: {
   number?: string;
   title: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
 }) {
   return (
     <article>
       {number && <span>{number}</span>}
+      {image && <img className="reference-card-logo" src={image} alt={imageAlt ?? ''} />}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </article>

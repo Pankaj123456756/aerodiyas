@@ -257,7 +257,7 @@ export const products: Record<ProductId, ProductData> = {
     heroCopy:
       'A family of five unidirectional elevated-light models for approach, threshold and runway-end applications.',
     imageAlt: 'LED Runway Unidirectional Elevated Light product illustration',
-    sourcePdf: '/TDS-LED-UNIDIRECTIONAL-ELEVATED-APP%2C%20TH%20END.pdf',
+    sourcePdf: '/TDS_LED_UNIDIRECTIONAL_without_top_right_text.pdf',
     heroPdfPage: 1,
     overviewLead: 'One product family with five documented elevated-light model variants.',
     overview:
